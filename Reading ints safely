@@ -13,4 +13,32 @@ def read_int(prompt, min, max):
 v = read_int("Enter a number from -10 to 10: ", -10, 10)
 
 print("The number is:", v)
+
+# encrypt a message with caesar cipher {Cisco python essentails 2 LAB}
+
+text = input("Enter a line: ")
+
+while True:
+    shift_value = int(input("Enter shift value (1-25): "))
+
+    if 1 <= shift_value <= 25:
+        break
+    else:
+        print("Error: shift value must be between 1 and 25")
+
+encrypted = ""
+
+for char in text:
+    if char.isalpha():
+        if char.islower():
+            encrypted += chr((ord(char) - ord('a') + shift_value) % 26 + ord('a'))
+        else:
+            encrypted += chr((ord(char) - ord('A') + shift_value) % 26 + ord('A'))
+    else:
+        encrypted += char
+
+print("Encrypted text:", encrypted)
+
+
+
     
