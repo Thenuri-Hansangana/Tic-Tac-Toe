@@ -87,7 +87,26 @@ def anagram():
 
 anagram()
 
+def The_Digit_of_Life():
+    user_input = input("Enter your Birthday(YYYYMMDD):")
+    numbers = []
+    total = 0
+    for elem in user_input:
+        numbers.append(int(elem))
+    
+    for num in numbers:
+            total += num    
+    while not 1 <= total <= 9:
+        a = 0 #a is convenient for get total(*)
+        b = list(str(total)) #b is the strings list of total
+        for i in b:
+            a += int(i)
+        total = a  #(*)  
+            
+        
+    print("The Digit of Life:",total)    
 
+The_Digit_of_Life()        
 
 
 
